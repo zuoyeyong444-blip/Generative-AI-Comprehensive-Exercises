@@ -36,6 +36,22 @@
   .safe { background: var(--warn); }
   .deadline { font-size: 1.05rem; }
   footer { text-align: center; font-size: .8rem; color: #777; padding: 1rem; }
+
+  /* スマホ：表をカード形式にする（1行＝1枚のカード） */
+  @media (max-width: 640px) {
+    .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap th, .table-wrap td { display: block; width: 100%; }
+    .table-wrap tr.head { display: none; }
+    .table-wrap tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .7rem; overflow: hidden; background: #fff; }
+    .table-wrap th { border: none; background: #eef2f8; white-space: normal; font-size: 1rem; }
+    .table-wrap th br { display: none; }
+    .table-wrap td { border: none; border-top: 1px solid var(--line); padding: .5rem .7rem; }
+    .table-wrap td[data-label]::before {
+      content: attr(data-label); display: inline-block; min-width: 4.5em; margin-right: .5rem;
+      padding: 0 .4rem; border-radius: 4px; background: var(--main); color: #fff; font-size: .8rem; font-weight: bold; text-align: center;
+    }
+    .rubric td[data-label]::before { min-width: 5.5em; }
+    .table-wrap.items td[data-label]::before { display: none; }   /* 「内容」のラベルは不要 */
+  }
 </style>
 </head>
 <body>
@@ -54,14 +70,14 @@
   <section>
     <h2>1. 提出物：レポート（PDF）</h2>
     <p>「レポート様式」に記入し、PDFに変換して提出してください。各項目には次のことを書きます。</p>
-    <div class="table-wrap">
+    <div class="table-wrap items">
       <table>
-        <tr><th>項目</th><th>内容</th></tr>
-        <tr><th>制作したもの</th><td>作ったものの名前と種類（Webツール、Claudeプロジェクト、スプレッドシートのツールなど）。</td></tr>
-        <tr><th>① 解決した課題</th><td>何の目的で、どのようなAIツール、もしくはWebツールなどを作ったか（1文【ワンセンテンス】で）。</td></tr>
-        <tr><th>② 対話の記録</th><td>AIに送ったプロンプト（原文のまま）と、その結果を「最低3往復」貼り付ける。チャット画面のスクリーンショットも添付する。</td></tr>
-        <tr><th>③ 人間の判断</th><td>AIの回答の「良かった点」と「不正確だった点」を1つずつ具体的に書き、自分がどう判断して、どう直したかを書く。</td></tr>
-        <tr><th>④ 成果物へのリンク、<br>保存先パス</th><td>作成したプロジェクト、ファイル、フォルダなどの共有URL。<br>例：<code>https://colab.research.google.com/drive/eeXXaAMmppLLEe=ja</code><br>直接サーバーに保存する場合は、URLもしくは保存先のパス。<br>例：<code>/students/R06/24000/生成AI/example.html</code></td></tr>
+        <tr class="head"><th>項目</th><th>内容</th></tr>
+        <tr><th data-label="項目">制作したもの</th><td data-label="内容">作ったものの名前と種類（Webツール、Claudeプロジェクト、スプレッドシートのツールなど）。</td></tr>
+        <tr><th data-label="項目">① 解決した課題</th><td data-label="内容">何の目的で、どのようなAIツール、もしくはWebツールなどを作ったか（1文【ワンセンテンス】で）。</td></tr>
+        <tr><th data-label="項目">② 対話の記録</th><td data-label="内容">AIに送ったプロンプト（原文のまま）と、その結果を「最低3往復」貼り付ける。チャット画面のスクリーンショットも添付する。</td></tr>
+        <tr><th data-label="項目">③ 人間の判断</th><td data-label="内容">AIの回答の「良かった点」と「不正確だった点」を1つずつ具体的に書き、自分がどう判断して、どう直したかを書く。</td></tr>
+        <tr><th data-label="項目">④ 成果物へのリンク、<br>保存先パス</th><td data-label="内容">作成したプロジェクト、ファイル、フォルダなどの共有URL。<br>例：<code>https://colab.research.google.com/drive/eeXXaAMmppLLEe=ja</code><br>直接サーバーに保存する場合は、URLもしくは保存先のパス。<br>例：<code>/students/R06/24000/生成AI/example.html</code></td></tr>
       </table>
     </div>
   </section>
@@ -98,18 +114,18 @@
   <section>
     <h2>5. 評価基準（ルーブリック）</h2>
     <p>①と④は各10点、②と③は各30点、合計80点で評価します。3「ルール」から外れているものは大きく減点します。APIキーや個人情報が見えるものは、直して再提出するまで採点しません。</p>
-    <div class="table-wrap">
+    <div class="table-wrap rubric">
       <table>
-        <tr><th>項目</th><th>10点</th><th>5点</th><th>0点</th></tr>
-        <tr><th>① 解決した課題</th><td>誰の、どんな困りごとを、何を作って解決したかが1文でわかる</td><td>作ったものはわかるが、目的があいまい</td><td>何を作ったかしか書いていない</td></tr>
-        <tr><th>④ 成果物へのリンク、<br>保存先パス</th><td>リンクもしくはファイルが開け、成果物が説明どおりに動く</td><td>リンクもしくはファイルは開けるが、一部動かない、または説明とちがう</td><td>リンクもしくはファイルが開けない（共有の設定ミスなど）</td></tr>
+        <tr class="head"><th>項目</th><th>10点</th><th>5点</th><th>0点</th></tr>
+        <tr><th data-label="項目">① 解決した課題</th><td data-label="10点">誰の、どんな困りごとを、何を作って解決したかが1文でわかる</td><td data-label="5点">作ったものはわかるが、目的があいまい</td><td data-label="0点">何を作ったかしか書いていない</td></tr>
+        <tr><th data-label="項目">④ 成果物へのリンク、<br>保存先パス</th><td data-label="10点">リンクもしくはファイルが開け、成果物が説明どおりに動く</td><td data-label="5点">リンクもしくはファイルは開けるが、一部動かない、または説明とちがう</td><td data-label="0点">リンクもしくはファイルが開けない（共有の設定ミスなど）</td></tr>
       </table>
     </div>
-    <div class="table-wrap" style="margin-top:.8rem">
+    <div class="table-wrap rubric" style="margin-top:.8rem">
       <table>
-        <tr><th>項目</th><th>20〜30点</th><th>10〜20点</th><th>5〜10点</th></tr>
-        <tr><th>② 対話の記録</th><td>3往復以上あり、プロンプトの原文・結果・次に直した理由がそろっている</td><td>3往復あるが、結果や直した理由が一部ない</td><td>3往復に足りない、または原文ではなく要約だけ</td></tr>
-        <tr><th>③ 人間の判断</th><td>AIの良かった点と不正確だった点を具体的に指摘し、自分の判断で直した過程が書けている</td><td>指摘はあるが、どう直したかが具体的でない</td><td>一般的な感想だけ（「〜が大切だと学んだ」など）</td></tr>
+        <tr class="head"><th>項目</th><th>20〜30点</th><th>10〜20点</th><th>5〜10点</th></tr>
+        <tr><th data-label="項目">② 対話の記録</th><td data-label="20〜30点">3往復以上あり、プロンプトの原文・結果・次に直した理由がそろっている</td><td data-label="10〜20点">3往復あるが、結果や直した理由が一部ない</td><td data-label="5〜10点">3往復に足りない、または原文ではなく要約だけ</td></tr>
+        <tr><th data-label="項目">③ 人間の判断</th><td data-label="20〜30点">AIの良かった点と不正確だった点を具体的に指摘し、自分の判断で直した過程が書けている</td><td data-label="10〜20点">指摘はあるが、どう直したかが具体的でない</td><td data-label="5〜10点">一般的な感想だけ（「〜が大切だと学んだ」など）</td></tr>
       </table>
     </div>
   </section>
